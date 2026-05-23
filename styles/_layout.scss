@@ -1,0 +1,87 @@
+@use 'variables' as *;
+
+.container {
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+}
+
+.header {
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+
+  &__logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: $color-text;
+    letter-spacing: -0.02em;
+
+    &:hover { color: $color-primary; }
+  }
+}
+
+.main {
+  min-height: calc(100vh - 4rem - 3.5rem);
+  padding: 2.5rem 0 4rem;
+}
+
+.footer {
+  background: $color-footer-bg;
+  color: $color-footer-text;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: $breakpoint-lg) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: $breakpoint-md) { grid-template-columns: 1fr; }
+}
+
+.page-hero {
+  margin-bottom: 3rem;
+
+  &__title    { margin-bottom: 0.5rem; }
+  &__subtitle { color: $color-muted; font-size: 1.125rem; }
+}
+
+.page-header {
+  margin-bottom: 2rem;
+
+  &__desc { color: $color-muted; margin-top: 0.5rem; }
+}
+
+.category-section {
+  margin-bottom: 3.5rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+
+    &__name { margin: 0; }
+  }
+}
+
+.error-page {
+  text-align: center;
+  padding: 5rem 0;
+
+  &__code    { font-size: 6rem; color: $color-muted; line-height: 1; }
+  &__message { font-size: 1.25rem; color: $color-muted; margin: 1rem 0 2rem; }
+}
