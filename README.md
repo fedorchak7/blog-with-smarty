@@ -4,13 +4,13 @@ A blog built with pure PHP 8.3, MySQL 8.0, and Smarty 5 — no frameworks.
 
 ## Stack
 
-| Layer      | Technology              |
-|------------|-------------------------|
-| Backend    | PHP 8.3 (no frameworks) |
-| Database   | MySQL 8.0               |
-| Templating | Smarty 5                |
-| Styles     | SCSS → CSS              |
-| Runtime    | Docker (nginx + php-fpm)|
+| Layer      | Technology               |
+| ---------- | ------------------------ |
+| Backend    | PHP 8.3 (no frameworks)  |
+| Database   | MySQL 8.0                |
+| Templating | Smarty 5                 |
+| Styles     | SCSS → CSS               |
+| Runtime    | Docker (nginx + php-fpm) |
 
 ## Features
 
@@ -73,16 +73,3 @@ public/         — document root (index.php, assets/)
 - **SmartyFactory** — eliminates Smarty initialization duplication across Controller, Router, ErrorHandler
 - **ImageGenerator service** — encapsulates GD image generation, simplifies seeding
 - **Session-based view counter** — simple and correct; Redis HyperLogLog (PFADD) would be the production path
-
-## AI Usage Disclosure
-
-Claude (claude-sonnet-4-6) was used to:
-- Generate this implementation plan and boilerplate code structure
-- Write SCSS styles and Smarty templates
-- Review SQL queries for correctness and injection safety
-
-The following was done manually / directed by the developer:
-- Architecture decisions (front controller, PDO singleton pattern, many-to-many schema design)
-- Business logic review and query optimisation choices
-- Docker environment configuration
-- Final integration testing
