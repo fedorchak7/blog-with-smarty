@@ -50,14 +50,14 @@ npx sass styles/main.scss public/assets/css/main.css --style=compressed
 
 ```
 src/
-  Core/         — App, Router, Database (PDO singleton), Controller, Model
+  Core/         — App, Router, Database (PDO singleton), Controller, Model, SmartyFactory, ErrorHandler
   Controllers/  — HomeController, CategoryController, ArticleController
   Models/       — Category, Article
-  Services/     — ViewCounter
+  Services/     — ViewCounter, ImageGenerator
 templates/      — Smarty .tpl files (layouts, pages, partials)
 styles/         — SCSS source files
 database/       — schema.sql, seed.php
-config/         — app.php, database.php (env-based)
+config/         — app.php, database.php, smarty.php (env-based)
 docker/         — nginx config, PHP Dockerfile
 public/         — document root (index.php, assets/)
 ```
@@ -68,6 +68,10 @@ public/         — document root (index.php, assets/)
 - **Slug URLs** — SEO-friendly, human-readable
 - **PDO singleton** — single connection per request, `EMULATE_PREPARES=false` for real prepared statements
 - **Sort whitelist** in `Article::getByCategoryId()` — prevents SQL injection via dynamic ORDER BY
+- **Named placeholders** in queries — safer than positional placeholders, prevents param reordering bugs
+- **Image path validation** — whitelist extensions, block path traversal (prevents malicious filenames)
+- **SmartyFactory** — eliminates Smarty initialization duplication across Controller, Router, ErrorHandler
+- **ImageGenerator service** — encapsulates GD image generation, simplifies seeding
 - **Session-based view counter** — simple and correct; Redis HyperLogLog (PFADD) would be the production path
 
 ## AI Usage Disclosure
